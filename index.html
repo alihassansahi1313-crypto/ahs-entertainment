@@ -94,6 +94,12 @@
     </nav>
 
     <main id="home">
+
+<div>
+    <input type="text" id="search" placeholder="Search Movies, Cartoons...">
+    <button onclick="searchEntertainment()">Search</button>
+</div>
+
         <h2>Welcome to AHS Entertainment!</h2>
         <p>Your world of movies, cartoons and TV shows.</p>
         <p>Movies, Cartoons aur Shows — sab ek jagah!</p>
@@ -118,6 +124,24 @@
         <p>© 2026 AHS Entertainment</p>
         <p>Created by AHS</p>
     </footer>
+
+<script>
+function searchEntertainment() {
+    let input = document.getElementById("search").value.toLowerCase();
+
+    let sections = document.querySelectorAll("main section");
+
+    sections.forEach(function(section) {
+        let text = section.innerText.toLowerCase();
+
+        if (text.includes(input)) {
+            section.style.display = "block";
+        } else {
+            section.style.display = "none";
+        }
+    });
+}
+</script>
 
 </body>
 </html>
